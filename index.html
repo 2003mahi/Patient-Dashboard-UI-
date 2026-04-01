@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech.Care Patient Dashboard — real-time patient diagnostics and vitals.">
+    <title>Tech.Care - Patient Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     TOP NAVIGATION BAR
+══════════════════════════════════════════ -->
+<header class="top-nav">
+    <!-- Logo -->
+    <div class="top-nav-logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="#01F0D0" fill-opacity="0.15"/>
+            <path d="M18 6L21 14H30L23 19L25.5 27L18 22L10.5 27L13 19L6 14H15L18 6Z" fill="#01F0D0"/>
+        </svg>
+        <span class="logo-text">Tech<span class="logo-dot">.</span>Care</span>
+    </div>
+
+    <!-- Center Nav Links -->
+    <nav class="top-nav-links">
+        <a href="#" class="tnav-item" data-view="overview">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16">
+                <path d="M3 9.5L10 3l7 6.5V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+            </svg>
+            Overview
+        </a>
+        <a href="#" class="tnav-item active" data-view="patients" id="navPatients">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16">
+                <path d="M13 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM2 17c0-3.314 3.134-6 7-6s7 2.686 7 6"/>
+                <path d="M16 11c1.5.5 3 1.8 3 4"/>
+                <path d="M14 3a3 3 0 0 1 0 6"/>
+            </svg>
+            Patients
+        </a>
+        <a href="#" class="tnav-item" data-view="schedule">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16">
+                <rect x="3" y="4" width="14" height="14" rx="2"/>
+                <path d="M13 2v4M7 2v4M3 9h14"/>
+            </svg>
+            Schedule
+        </a>
+        <a href="#" class="tnav-item" data-view="message">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16">
+                <path d="M18 3H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3v3l4-3h9a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z"/>
+            </svg>
+            Message
+        </a>
+        <a href="#" class="tnav-item" data-view="transactions">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16">
+                <rect x="1" y="5" width="18" height="12" rx="2"/>
+                <path d="M1 9h18"/>
+            </svg>
+            Transactions
+        </a>
+    </nav>
+
+    <!-- Right: Doctor Info + Actions -->
+    <div class="top-nav-right">
+        <div class="doctor-block">
+            <img
+                src="senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc/senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc.png"
+                alt="Dr. Jose Simmons"
+                class="doctor-avatar"
+                onerror="this.style.background='#D8FCF7';this.src=''"
+            >
+            <div class="doctor-info">
+                <span class="doctor-name">Dr. Jose Simmons</span>
+                <span class="doctor-role">General Practitioner</span>
+            </div>
+        </div>
+        <div class="top-nav-sep"></div>
+        <button class="icon-action-btn" title="Settings">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18">
+                <circle cx="10" cy="10" r="2.5"/>
+                <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42"/>
+            </svg>
+        </button>
+        <button class="icon-action-btn" title="More">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <circle cx="10" cy="4" r="1.5"/>
+                <circle cx="10" cy="10" r="1.5"/>
+                <circle cx="10" cy="16" r="1.5"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     MAIN BODY (3-column grid)
+══════════════════════════════════════════ -->
+<div class="page-body">
+
+    <!-- ── LEFT: Patient List Sidebar ── -->
+    <aside class="patients-sidebar" id="patientsSidebar">
+        <div class="sidebar-header">
+            <h2>Patients</h2>
+            <button class="sidebar-search-btn" id="sidebarSearchBtn" title="Search">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <circle cx="9" cy="9" r="6"/>
+                    <path d="M20 20l-4.35-4.35"/>
+                </svg>
+            </button>
+        </div>
+        <div class="sidebar-search-bar" id="sidebarSearchBar">
+            <input type="text" id="patientSearchInput" placeholder="Search patients…" class="sidebar-search-input">
+        </div>
+        <div class="patients-list" id="patientsList">
+            <div class="loading-patients">
+                <div class="loading-spinner"></div>
+                <span>Loading patients…</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ── MIDDLE: Diagnosis History ── -->
+    <main class="dashboard-main">
+
+        <!-- Diagnosis History Section -->
+        <section class="section-card">
+            <h2 class="section-title">Diagnosis History</h2>
+
+            <!-- Blood Pressure Panel -->
+            <div class="bp-panel">
+                <!-- Left: Chart -->
+                <div class="bp-chart-area">
+                    <div class="bp-chart-top">
+                        <h3 class="bp-title">Blood Pressure</h3>
+                        <div class="timeframe-picker">
+                            Last 6 months
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                <path d="M4 6l4 4 4-4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="bp-canvas-wrapper">
+                        <canvas id="bloodPressureChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Metrics -->
+                <div class="bp-metrics">
+                    <div class="metric-block">
+                        <div class="metric-label">
+                            <span class="met-dot sys-dot"></span>
+                            Systolic
+                        </div>
+                        <div class="metric-number" id="systolicValue">--</div>
+                        <div class="metric-status" id="systolicStatus">Higher than Average</div>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-block">
+                        <div class="metric-label">
+                            <span class="met-dot dia-dot"></span>
+                            Diastolic
+                        </div>
+                        <div class="metric-number" id="diastolicValue">--</div>
+                        <div class="metric-status" id="diastolicStatus">Lower than Average</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vitals Row -->
+            <div class="vitals-row">
+                <div class="vital-card respiratory">
+                    <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/respiratory%20rate.svg"
+                         alt="Respiratory Rate" class="vital-icon"
+                         onerror="this.style.display='none'">
+                    <div class="vital-name">Respiratory Rate</div>
+                    <div class="vital-value" id="respiratoryRate">-- bpm</div>
+                    <div class="vital-status" id="respiratoryStatus">Normal</div>
+                </div>
+                <div class="vital-card temperature">
+                    <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/temperature.svg"
+                         alt="Temperature" class="vital-icon"
+                         onerror="this.style.display='none'">
+                    <div class="vital-name">Temperature</div>
+                    <div class="vital-value" id="temperature">--°F</div>
+                    <div class="vital-status" id="temperatureStatus">Normal</div>
+                </div>
+                <div class="vital-card heart-rate">
+                    <img src="https://fedskillstest.coalitiontechnologies.workers.dev/assets/HeartBPM.svg"
+                         alt="Heart Rate" class="vital-icon"
+                         onerror="this.style.display='none'">
+                    <div class="vital-name">Heart Rate</div>
+                    <div class="vital-value" id="heartRate">-- bpm</div>
+                    <div class="vital-status" id="heartRateStatus">Lower than Average</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagnostic List -->
+        <section class="section-card">
+            <h2 class="section-title">Diagnostic List</h2>
+            <div class="diag-table-wrap">
+                <table class="diag-table">
+                    <thead>
+                        <tr>
+                            <th>Problem / Diagnosis</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagnosticTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── RIGHT: Profile Card + Lab Results ── -->
+    <aside class="profile-sidebar">
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="profile-avatar-wrap">
+                <img id="patientAvatar" src="" alt="Patient" class="profile-avatar">
+                <div id="patientAvatarPlaceholder" class="profile-avatar-placeholder" style="display:none">JT</div>
+            </div>
+            <h2 class="profile-name" id="patientName">Jessica Taylor</h2>
+
+            <div class="profile-info-list">
+                <div class="profile-info-item">
+                    <div class="pinfo-icon birth">
+                        <img src="icon/BirthIcon.png" alt="" onerror="this.src=''">
+                    </div>
+                    <div class="pinfo-text">
+                        <span class="pinfo-label">Date Of Birth</span>
+                        <span class="pinfo-value" id="dobValue">--</span>
+                    </div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="pinfo-icon gender">
+                        <img src="femaleicon/FemaleIcon.png" alt="" onerror="this.src=''">
+                    </div>
+                    <div class="pinfo-text">
+                        <span class="pinfo-label">Gender</span>
+                        <span class="pinfo-value" id="genderValue">--</span>
+                    </div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="pinfo-icon phone">
+                        <img src="phoneicon/PhoneIcon.png" alt="" onerror="this.src=''">
+                    </div>
+                    <div class="pinfo-text">
+                        <span class="pinfo-label">Contact Info.</span>
+                        <span class="pinfo-value" id="phoneValue">--</span>
+                    </div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="pinfo-icon phone">
+                        <img src="phoneicon/PhoneIcon.png" alt="" onerror="this.src=''">
+                    </div>
+                    <div class="pinfo-text">
+                        <span class="pinfo-label">Emergency Contacts</span>
+                        <span class="pinfo-value" id="emergencyValue">--</span>
+                    </div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="pinfo-icon shield">
+                        <img src="insuranceicon/InsuranceIcon.png" alt="" onerror="this.src=''">
+                    </div>
+                    <div class="pinfo-text">
+                        <span class="pinfo-label">Insurance Provider</span>
+                        <span class="pinfo-value" id="insuranceValue">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="show-all-btn">Show All Information</button>
+        </div>
+
+        <!-- Lab Results Card -->
+        <div class="lab-card">
+            <h3 class="lab-title">Lab Results</h3>
+            <div class="lab-list" id="labResultsList">
+                <!-- filled by JS -->
+            </div>
+        </div>
+
+    </aside>
+
+</div><!-- end page-body -->
+
+<script src="app.js"></script>
+</body>
+</html>

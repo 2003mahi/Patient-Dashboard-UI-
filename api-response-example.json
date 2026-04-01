@@ -1,0 +1,94 @@
+{
+  "success": true,
+  "data": {
+    "id": "PT-78945",
+    "name": "Jessica Taylor",
+    "dateOfBirth": "1985-03-15T00:00:00.000Z",
+    "gender": "Female",
+    "phone": "(555) 123-4567",
+    "email": "jessica.taylor@email.com",
+    "address": "123 Healthcare Ave, Medical City, MC 12345",
+    "bloodType": "A+",
+    "insurance": {
+      "provider": "Blue Cross Blue Shield",
+      "memberId": "BCBS-789456123",
+      "groupNumber": "GRP-12345"
+    },
+    "primaryCarePhysician": {
+      "name": "Dr. Sarah Johnson, MD",
+      "specialty": "Internal Medicine",
+      "phone": "(555) 987-6543"
+    },
+    "emergencyContact": {
+      "name": "Michael Taylor",
+      "relationship": "Spouse",
+      "phone": "(555) 234-5678"
+    },
+    "vitals": {
+      "heartRate": 72,
+      "temperature": 98.6,
+      "weight": 135,
+      "height": "5'6\"",
+      "bmi": 21.8,
+      "bloodPressure": [
+        {
+          "date": "2024-01-15T09:30:00.000Z",
+          "systolic": 118,
+          "diastolic": 76,
+          "position": "sitting",
+          "notes": "Normal reading"
+        },
+        {
+          "date": "2024-01-22T09:25:00.000Z",
+          "systolic": 120,
+          "diastolic": 78
+        },
+        {
+          "date": "2024-01-29T09:35:00.000Z",
+          "systolic": 122,
+          "diastolic": 80
+        },
+        {
+          "date": "2024-02-05T09:28:00.000Z",
+          "systolic": 119,
+          "diastolic": 77
+        },
+        {
+          "date": "2024-02-12T09:32:00.000Z",
+          "systolic": 121,
+          "diastolic": 79
+        },
+        {
+          "date": "2024-02-19T09:30:00.000Z",
+          "systolic": 118,
+          "diastolic": 76
+        },
+        {
+          "date": "2024-02-26T09:27:00.000Z",
+          "systolic": 120,
+          "diastolic": 78
+        },
+        {
+          "date": "2024-03-04T09:33:00.000Z",
+          "systolic": 123,
+          "diastolic": 81
+        },
+        {
+          "date": "2024-03-11T09:29:00.000Z",
+          "systolic": 119,
+          "diastolic": 77
+        },
+        {
+          "date": "2024-03-18T09:31:00.000Z",
+          "systolic": 121,
+          "diastolic": 79
+        },
+        {
+          "date": "2024-03-25T09:30:00.000Z",
+          "systolic": 120,
+          "diastolic": 78
+        }
+      ]
+    }
+  }
+}

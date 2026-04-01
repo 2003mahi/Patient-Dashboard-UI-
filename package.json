@@ -1,0 +1,14 @@
+{
+  "name": "patient-dashboard",
+  "version": "1.0.0",
+  "description": "Patient Dashboard - Coalition Technologies Skills Test",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx serve . -p 8000",
+    "dev": "npx serve . -p 8000 --cors"
+  },
+  "keywords": ["healthcare", "patient", "dashboard", "chartjs"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {}
+}

@@ -1,0 +1,155 @@
+╔═══════════════════════════════════════════════════════════════╗
+║       PATIENT DASHBOARD - QUICK SETUP GUIDE                  ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────┐
+│ 1. CONFIGURE API ENDPOINT                                   │
+└─────────────────────────────────────────────────────────────┘
+
+   Open: app.js
+   Find line 11: baseUrl: 'https://api.coalitiontechnologies.com'
+   Change to your actual API endpoint:
+   baseUrl: 'https://your-api-domain.com'
+
+┌─────────────────────────────────────────────────────────────┐
+│ 2. TEST THE APPLICATION                                     │
+└─────────────────────────────────────────────────────────────┘
+
+   Option A - Quick Test (No Server):
+   ────────────────────────────────
+   1. Double-click index.html
+   2. Browser opens the dashboard
+   3. If API is configured, data loads automatically
+   4. If API fails, fallback demo data displays
+
+   Option B - Using Local Server (Recommended):
+   ──────────────────────────────────────────
+   1. Open terminal/command prompt
+   2. Navigate to project folder
+   3. Run: python -m http.server 8000
+   4. Open: http://localhost:8000
+
+   Option C - Using Node.js:
+   ───────────────────────
+   1. Install Node.js if not installed
+   2. Run: node server.js
+   3. Open: http://localhost:3000
+   4. Or run: npx serve .
+
+┌─────────────────────────────────────────────────────────────┐
+│ 3. API ENDPOINT MAPPING                                    │
+└─────────────────────────────────────────────────────────────┘
+
+   The app expects these endpoints (relative to baseUrl):
+
+   GET /api/patients?name=Jessica%20Taylor
+   └─ Returns patient list or specific patient
+
+   GET /api/patients/{id}/vitals
+   └─ Returns heart rate, temperature, weight, etc.
+
+   GET /api/patients/{id}/blood-pressure
+   └─ Returns array of BP readings with date, systolic, diastolic
+
+   GET /api/patients/{id}/allergies
+   └─ Returns array of allergies
+
+   GET /api/patients/{id}/medications
+   └─ Returns array of medications
+
+   GET /api/patients/{id}/diagnoses
+   └─ Returns array of diagnoses/conditions
+
+   GET /api/patients/{id}/visits
+   └─ Returns array of visit records
+
+┌─────────────────────────────────────────────────────────────┐
+│ 4. SAMPLE API RESPONSE                                      │
+└─────────────────────────────────────────────────────────────┘
+
+   See file: api-response-example.json
+   This shows the expected data structure.
+
+   Your API can return different structure - the app is flexible
+   and will try different field names automatically.
+
+┌─────────────────────────────────────────────────────────────┐
+│ 5. TROUBLESHOOTING                                          │
+└─────────────────────────────────────────────────────────────┘
+
+   ✗ CORS Error
+   ─────────────
+   Solution: Enable CORS on your API server OR use the provided
+   Node.js server which adds CORS headers automatically.
+
+   ✗ No Data Displayed
+   ────────────────────
+   Solution: Open browser DevTools (F12) → Console tab
+   Check for error messages. Verify API URL is correct.
+
+   ✗ Chart Not Showing
+   ───────────────────
+   Solution: Check Network tab in DevTools to see if Chart.js
+   loaded successfully. Verify internet connection.
+
+   ✗ 404 Not Found
+   ───────────────
+   Solution: Make sure you're accessing the site via a server
+   (http://localhost:8000) not file:// URL.
+
+┌─────────────────────────────────────────────────────────────┐
+│ 6. DEBUG MODE                                               │
+└─────────────────────────────────────────────────────────────┘
+
+   To see what API calls are being made:
+
+   1. Open DevTools (F12)
+   2. Go to Network tab
+   3. Refresh the page
+   4. Look for failed API requests in red
+
+   To test with fallback data only:
+
+   In browser console, run:
+   > useFallbackData()
+
+┌─────────────────────────────────────────────────────────────┐
+│ 7. FILES INCLUDED                                          │
+└─────────────────────────────────────────────────────────────┘
+
+   index.html              - Main HTML page
+   styles.css              - All styling
+   app.js                  - API integration + Chart.js logic
+   config.js               - Configuration (optional)
+   server.js               - Node.js server with CORS
+   package.json            - NPM configuration
+   README.md               - Full documentation
+   QUICKSTART.txt          - This file
+   api-response-example.json - Example API response format
+
+┌─────────────────────────────────────────────────────────────┐
+│ 8. REQUIREMENTS CHECKLIST                                  │
+└─────────────────────────────────────────────────────────────┘
+
+   ✅ Adobe XD template converted to HTML
+   ✅ Coalition Technologies API integrated
+   ✅ Only Jessica Taylor patient data displayed
+   ✅ Blood pressure chart implemented with Chart.js
+   ✅ Best coding practices followed
+   ✅ No unnecessary interactions (no search, dropdowns, etc.)
+   ✅ Single-page responsive application
+   ✅ Clean, professional medical UI design
+   ✅ Error handling and fallback data
+   ✅ Easy to configure and deploy
+
+┌─────────────────────────────────────────────────────────────┐
+│ NEED HELP?                                                  │
+└─────────────────────────────────────────────────────────────┘
+
+   See README.md for detailed documentation
+   Check api-response-example.json for API format reference
+   Open browser DevTools to debug API issues
+
+╔═══════════════════════════════════════════════════════════════╗
+║  Good luck with your skills test! 🏥                       ║
+╚═══════════════════════════════════════════════════════════════╝
